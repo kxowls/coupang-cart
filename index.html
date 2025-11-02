@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>쿠팡 장바구니로 이동 중...</title>
+  <script>
+    window.addEventListener('load', function() {
+      try { window.location.href = 'coupang://cart'; } catch(e) {}
+      setTimeout(function() {
+        document.getElementById('fallback').style.display = 'block';
+      }, 1500);
+    });
+  </script>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; text-align:center; margin-top:100px; }
+    a { text-decoration:none; color:white; background:#0078ff; padding:12px 20px; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <h2>쿠팡 장바구니로 이동 중입니다...</h2>
+  <p>앱이 자동으로 열리지 않으면 아래 버튼을 눌러주세요.</p>
+  <div id="fallback" style="display:none; margin-top:20px;">
+    <a href="coupang://cart">쿠팡 장바구니 열기</a>
+  </div>
+</body>
+</html>
